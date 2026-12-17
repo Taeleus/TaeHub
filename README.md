@@ -6,8 +6,8 @@ Magnetar plugin distribution catalog for Taeleus's Space Engineers server. This 
 
 1. TaeHub and both source repositories are public, so no GitHub token is required for ordinary downloads. If access changes, configure a read-only token in **Updates**; do not store credentials in this repo.
 2. In **Plugin hubs**, enter repository `Taeleus/TaeHub`, branch `main`, and hub name `TaeHub`. Click **Add GitHub hub**.
-3. Confirm the catalog contains both plugins. Record/export any existing plugin settings before migrating.
-4. Remove the two existing local dev-folder registrations so they no longer override the matching hub IDs. Enable the hub plugins in the active server profile, recheck the settings, and save.
+3. Confirm the catalog contains all three plugins. Record/export any existing plugin settings before migrating.
+4. Remove any matching local dev-folder registrations so they no longer override the matching hub IDs. Enable the hub plugins in the active server profile, recheck the settings, and save.
 5. Restart during a maintenance window. Check compilation and startup logs and run the admin diagnostics.
 
 MagnetarHub remains registered. TaeHub is an additional catalog, not a replacement.
@@ -18,6 +18,8 @@ MagnetarHub remains registered. TaeHub is an additional catalog, not a replaceme
 |---|---|---|---|
 | Grid Split Name Keeper (Magnetar) | [GridSplitNameKeeper](https://github.com/Taeleus/GridSplitNameKeeper) | `e400bb7855fc668e248a853c21d82fcf79479811` | Core cleanup verified by operator on live server; further deletion safeguards pending |
 | Aggressive Streaming (Magnetar) | [AggressiveStreaming](https://github.com/Taeleus/AggressiveStreaming) | `04b6b4662d2ae22ca0e3f25b9acbab266fb706eb` | Development candidate; runtime/performance qualification pending |
+
+| AutoPromote (Magnetar) | [AutoPromote](https://github.com/Taeleus/AutoPromote) | `ba1f85d5c865b79a249b07a23e697ac17793fcfd` | Development candidate; universal promotion off by default; live verification pending |
 
 These are explicitly pinned development snapshots, not stable releases. The local dev plugin GUIDs are preserved so the hub and development copies represent the same plugin. Source directories are relative to each source repository root; GridSplitNameKeeper uses `Magnetar/ServerPlugin` to exclude its original Torch source.
 
