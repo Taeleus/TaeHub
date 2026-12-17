@@ -1,1 +1,30 @@
 # TaeHub
+
+Private Magnetar plugin distribution catalog for Taeleus's Space Engineers server. This repository contains manifests only; Magnetar downloads and builds each plugin from its own source repository at the exact pinned commit.
+
+## Add to Quasar
+
+1. In **Updates**, configure a GitHub token with read-only Contents access to this private repository and the private AggressiveStreaming source repository. For a fine-grained token, select both repositories (and GridSplitNameKeeper if access is needed). Keep the token in Quasar, not in this repo.
+2. In **Plugin hubs**, enter repository `Taeleus/TaeHub`, branch `main`, and hub name `TaeHub`. Click **Add GitHub hub**.
+3. Confirm the catalog contains both plugins. Record/export any existing plugin settings before migrating.
+4. Remove the two existing local dev-folder registrations so they no longer override the matching hub IDs. Enable the hub plugins in the active server profile, recheck the settings, and save.
+5. Restart during a maintenance window. Check compilation and startup logs and run the admin diagnostics.
+
+MagnetarHub remains registered. TaeHub is an additional catalog, not a replacement.
+
+## Catalog
+
+| Plugin | Source | Pinned commit | Status |
+|---|---|---|---|
+| Grid Split Name Keeper (Magnetar) | [GridSplitNameKeeper](https://github.com/Taeleus/GridSplitNameKeeper) | `46f414b0b1b115c74c299aaac90e379569849bbc` | Core cleanup verified by operator on live server; further deletion safeguards pending |
+| Aggressive Streaming (Magnetar) | [AggressiveStreaming](https://github.com/Taeleus/AggressiveStreaming) | `53aaffb7a4fa111afba207b5d094f654a31cc2ef` | Development candidate; runtime/performance qualification pending |
+
+These are explicitly pinned development snapshots, not stable releases. The local dev plugin GUIDs are preserved so the hub and development copies represent the same plugin. Source directories are relative to each source repository root; GridSplitNameKeeper uses `Magnetar/ServerPlugin` to exclude its original Torch source.
+
+## Updates and rollback
+
+Commit source changes to the appropriate plugin repository, validate them, then change that plugin's `<Commit>` in `Plugins/*.xml` to the full tested SHA. Refresh the hub in Quasar, review the selected profile and restart when ready. No automatic deployment from moving dev branches. For rollback, restore the previous manifest pin and restart with that version. Back up configuration/world data before changing versions.
+
+Known issue: both initial plugin snapshots save their initial local configuration but do not explicitly persist subsequent edits in standalone mode. Hub registration does not itself fix configuration persistence. Verify retained values after restart; Aggressive Streaming snapshots its policy on startup.
+
+Original authors: N1Ran (GridSplitNameKeeper), Alioth Merak (streaming patch). Keep this catalog private; do not redistribute third-party source without appropriate permission. No credentials belong in manifests or commits.
